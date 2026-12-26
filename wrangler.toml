@@ -1,0 +1,10 @@
+
+
+name = "eds-academy"
+compatibility_date = "2026-12-26"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eds-academy-db"
+database_id = "20810543-a2b5-48d2-a9ea-15a8b69fd4bd"

@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EDS Academy provides practical digital skills training to help you build your future.">
+<title>EDS Academy | Learn. Create. Grow.</title>
+
+<style>
+:root {
+  --navy:#142B49;
+  --blue:#2864D8;
+  --light:#F4F7FC;
+  --white:#FFFFFF;
+  --text:#263449;
+  --muted:#718096;
+  --border:#E1E7F0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--text);background:white;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{background:white;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.navbar{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo img {
+  width: 145px;
+  height: 58px;
+  object-fit: contain;
+  background: #080808;
+  border-radius: 6px;
+}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:14px;font-weight:600}
+.nav-links a:hover{color:var(--blue)}
+.apply-btn{background:var(--blue);color:white!important;padding:12px 20px;border-radius:7px;display:inline-block;font-weight:700}
+.menu-btn{display:none;background:none;border:0;font-size:28px;color:var(--navy);cursor:pointer}
+.hero{background:linear-gradient(110deg,#142B49 0%,#1C477B 100%);color:white;padding:85px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}
+.eyebrow{color:#BBD1FF;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}
+.hero h1{font-size:clamp(38px,5vw,58px);line-height:1.12;margin:18px 0}
+.hero p{color:#D9E3F3;font-size:16px;max-width:540px;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-actions .apply-btn{background:white;color:var(--navy)!important}
+.secondary-btn{border:1px solid #A9C1E5;color:white;padding:11px 20px;border-radius:7px;font-weight:700}
+.hero-image{width:100%;height:360px;object-fit:cover;border-radius:16px;box-shadow:0 20px 50px #07162966}
+.section{padding:80px 0}
+.section-heading{text-align:center;max-width:650px;margin:0 auto 42px}
+.section-heading .eyebrow{color:var(--blue)}
+.section-heading h2{font-size:34px;color:var(--navy);margin:10px 0}
+.section-heading p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-image{width:100%;height:350px;object-fit:cover;border-radius:13px}
+.about-text h2{font-size:32px;color:var(--navy);line-height:1.2;margin:12px 0 18px}
+.about-text p{color:var(--muted);margin-bottom:16px}
+.text-link{color:var(--blue);font-weight:700}
+.skills-section{background:var(--light)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill-card{background:white;padding:25px;border:1px solid var(--border);border-radius:12px;transition:.2s}
+.skill-card:hover{transform:translateY(-5px);box-shadow:0 12px 30px #142B4910}
+.skill-icon{width:48px;height:48px;background:#EEF3FF;border-radius:10px;display:grid;place-items:center;font-size:23px;margin-bottom:18px}
+.skill-card h3{color:var(--navy);font-size:18px;margin-bottom:8px}
+.skill-card p{font-size:14px;color:var(--muted)}
+.programme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.programme-card{padding:27px;border:1px solid var(--border);border-radius:12px}
+.programme-card h3{color:var(--navy);margin-bottom:10px}
+.programme-card p{color:var(--muted);font-size:14px}
+.programme-card strong{display:block;color:var(--blue);margin-top:15px}
+.training{background:var(--navy);color:white}
+.training-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.training h2{font-size:34px;line-height:1.2;margin:12px 0}
+.training p{color:#D9E3F3;margin:15px 0}
+.training-list{list-style:none;margin-top:22px}
+.training-list li{margin:12px 0;color:#E3ECF8}
+.training-list li::before{content:"✓";color:#8EB7FF;font-weight:bold;margin-right:10px}
+.fee-card{background:white;color:var(--navy);padding:32px;border-radius:13px}
+.fee-card .fee{font-size:43px;font-weight:800;margin:12px 0}
+.fee-card p{color:var(--muted)}
+.fee-card .apply-btn{margin-top:20px}
+.cta{text-align:center;background:#EEF3FF;padding:65px 20px}
+.cta h2{font-size:32px;color:var(--navy);margin-bottom:12px}
+.cta p{color:var(--muted);margin-bottom:25px}
+footer{background:#0D1D32;color:#D9E3F3;padding:35px 0}
+.footer-content{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+footer h3{color:white;margin-bottom:8px}
+footer p,footer a{font-size:13px;color:#B9C9DC}
+.footer-bottom{text-align:center;border-top:1px solid #ffffff20;margin-top:25px;padding-top:20px;font-size:12px}
+
+@media(max-width:800px){
+ .hero-grid,.about-grid,.training-grid{grid-template-columns:1fr}
+ .hero{padding:60px 0}
+ .hero-image{height:280px}
+ .skills-grid,.programme-grid{grid-template-columns:repeat(2,1fr)}
+ .nav-links{display:none;position:absolute;top:76px;left:0;width:100%;background:white;padding:22px 5%;flex-direction:column;align-items:flex-start;gap:20px;border-bottom:1px solid var(--border)}
+ .nav-links.active{display:flex}
+ .menu-btn{display:block}
+}
+@media(max-width:520px){
+ .skills-grid,.programme-grid{grid-template-columns:1fr}
+ .section{padding:60px 0}
+ .section-heading h2{font-size:28px}
+ .hero h1{font-size:39px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container navbar">
+  <a href="index.html" class="brand-logo">
+  <img src="eds-logo.png" alt="EDS Academy Logo">
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <ul class="nav-links" id="navLinks">
+   <li><a href="#home">Home</a></li>
+   <li><a href="#about">About</a></li>
+   <li><a href="#skills">Skills</a></li>
+   <li><a href="#programme">Programme</a></li>
+   <li><a href="register.html" class="apply-btn">Apply Now</a></li>
+  </ul>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">A Learning Initiative of EDS</div>
+   <h1>Learn Digital Skills. Build Your Future.</h1>
+   <p>Practical digital training designed to help you develop valuable skills, explore opportunities and grow with confidence in the digital world.</p>
+   <div class="hero-actions">
+    <a href="register.html" class="apply-btn">Apply for Cohort 001 →</a>
+    <a href="#skills" class="secondary-btn">Explore Our Skills</a>
+   </div>
+  </div>
+  <div>
+   <img class="hero-image" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85" alt="Students learning together">
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div>
+   <img class="about-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Team collaborating and learning">
+  </div>
+  <div class="about-text">
+   <div class="eyebrow">Who We Are</div>
+   <h2>Building Skills for a Digital Future</h2>
+   <p>EDS Academy is the training arm of Emmanuel Digital Solutions, created to make practical digital education more accessible.</p>
+   <p>Our goal is to help learners develop useful skills through guided instruction, practical activities and a supportive learning experience.</p>
+   <a href="#programme" class="text-link">Discover the programme →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section skills-section" id="skills">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">What You Can Learn</div>
+   <h2>Explore Our Digital Skills</h2>
+   <p>Choose the areas that interest you and begin developing practical knowledge.</p>
+  </div>
+  <div class="skills-grid">
+   <div class="skill-card">
+    <div class="skill-icon">🎨</div>
+    <h3>Graphic Design</h3>
+    <p>Learn to create attractive visual designs and communicate ideas through graphics.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">💻</div>
+    <h3>Website Development</h3>
+    <p>Understand how websites are planned, designed and built for the web.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">📈</div>
+    <h3>Digital Marketing</h3>
+    <p>Explore online promotion, audience growth and digital marketing fundamentals.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">🎬</div>
+    <h3>Video Editing</h3>
+    <p>Learn the foundations of editing videos for digital platforms and businesses.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">🤖</div>
+    <h3>AI Tools & Productivity</h3>
+    <p>Discover how modern AI tools can support creativity and everyday work.</p>
+   </div>
+   <div class="skill-card">
+    <div class="skill-icon">🚀</div>
+    <h3>Digital Entrepreneurship</h3>
+    <p>Explore digital opportunities and the foundations of building online ventures.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="programme">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">Your Learning Journey</div>
+   <h2>How the Programme Works</h2>
+   <p>A structured learning experience focused on building a practical foundation.</p>
+  </div>
+  <div class="programme-grid">
+   <div class="programme-card">
+    <h3>01. Apply</h3>
+    <p>Complete the online application form and tell us about your learning interests.</p>
+    <strong>Start your application</strong>
+   </div>
+   <div class="programme-card">
+    <h3>02. Get Started</h3>
+    <p>Receive further information about your application and the training process.</p>
+    <strong>Prepare to learn</strong>
+   </div>
+   <div class="programme-card">
+    <h3>03. Learn & Practise</h3>
+    <p>Take part in guided lessons and practical learning activities.</p>
+    <strong>Build your skills</strong>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section training">
+ <div class="container training-grid">
+  <div>
+   <div class="eyebrow">Admissions Open</div>
+   <h2>Join EDS Academy — Cohort 001</h2>
+   <p>Take your first step towards learning practical digital skills with guided online training.</p>
+   <ul class="training-list">
+    <li>Six-week learning programme</li>
+    <li>Online training</li>
+    <li>Practical foundational lessons</li>
+    <li>Limited first-cohort spaces</li>
+   </ul>
+  </div>
+  <div class="fee-card">
+   <div class="eyebrow">Programme Investment</div>
+   <h3>Training Fee</h3>
+   <div class="fee">₦30,000</div>
+   <p>For Cohort 001. Application and payment instructions will be communicated through the official admissions process.</p>
+   <a href="register.html" class="apply-btn">Apply Now →</a>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="container">
+  <h2>Your Digital Journey Starts Here.</h2>
+  <p>Take the next step. Apply to join EDS Academy today.</p>
+  <a href="register.html" class="apply-btn">Start Your Application →</a>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="footer-content">
+   <div>
+    <h3>EDS ACADEMY</h3>
+    <p>A training initiative of Emmanuel Digital Solutions.</p>
+    <p>Learn. Create. Grow.</p>
+   </div>
+   <div>
+    <h3>Quick Links</h3>
+    <p><a href="#about">About Us</a></p>
+    <p><a href="#skills">Our Skills</a></p>
+    <p><a href="#programme">Programme</a></p>
+    <p><a href="register.html">Apply Now</a></p>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 EDS Academy. All rights reserved.
+  </div>
+ </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+ navLinks.classList.toggle("active");
+ const opened = navLinks.classList.contains("active");
+ menuBtn.textContent = opened ? "✕" : "☰";
+ menuBtn.setAttribute("aria-expanded", opened);
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link){
+ link.addEventListener("click", function(){
+  navLinks.classList.remove("active");
+  menuBtn.textContent = "☰";
+  menuBtn.setAttribute("aria-expanded", "false");
+ });
+});
+</script>
+
+</body>
+</html>

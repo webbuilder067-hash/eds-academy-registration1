@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apply to join EDS Academy and develop practical digital skills.">
+  <title>Student Application | EDS Academy</title>
+
+  <style>
+    :root {
+      --navy: #142B49;
+      --blue: #2864D8;
+      --light: #F4F7FC;
+      --white: #FFFFFF;
+      --text: #263449;
+      --muted: #718096;
+      --border: #E1E7F0;
+      --green: #16865B;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo img {
+  width: 145px;
+  height: 58px;
+  object-fit: contain;
+  background: #080808;
+  border-radius: 6px;
+}
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-apply {
+      background: var(--blue);
+      color: white !important;
+      padding: 11px 19px;
+      border-radius: 7px;
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: none;
+      font-size: 27px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 65px 0;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      color: #BBD1FF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 15px 0;
+    }
+
+    .hero p {
+      color: #D9E3F3;
+      max-width: 620px;
+      font-size: 16px;
+    }
+
+    .page-content {
+      padding: 55px 0 80px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.65fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-card,
+    .side-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(20,43,73,0.04);
+    }
+
+    .form-heading {
+      margin-bottom: 27px;
+    }
+
+    .form-heading h2 {
+      color: var(--navy);
+      font-size: 25px;
+    }
+
+    .form-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 17px;
+      margin: 30px 0 17px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .required {
+      color: #D64545;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: white;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(40,100,216,0.10);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .skill-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .skill-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .skill-option input {
+      width: auto;
+      margin-top: 4px;
+      accent-color: var(--blue);
+    }
+
+    .skill-option:has(input:checked) {
+      border-color: var(--blue);
+      background: #F2F6FF;
+    }
+
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 22px 0;
+    }
+
+    .consent input {
+      width: auto;
+      margin-top: 5px;
+      accent-color: var(--blue);
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: 0;
+      background: var(--blue);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #1E50B5;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      background: #FFF7E6;
+      color: #76520A;
+      border: 1px solid #F2D99A;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .side-card {
+      margin-bottom: 20px;
+    }
+
+    .side-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 16px;
+    }
+
+    .programme-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 17px;
+      font-size: 13px;
+    }
+
+    .programme-icon {
+      width: 35px;
+      height: 35px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #EEF3FF;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .programme-item strong {
+      display: block;
+      color: var(--navy);
+    }
+
+    .programme-item span {
+      color: var(--muted);
+    }
+
+    .info-line {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .info-line:last-child {
+      border-bottom: 0;
+    }
+
+    .info-line strong {
+      color: var(--navy);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #D9E3F3;
+      padding: 27px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media(max-width: 800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+
+    @media(max-width: 520px) {
+      .form-card,
+      .side-card {
+        padding: 20px;
+      }
+
+      .form-grid,
+      .skill-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="brand-logo">
+  <img src="eds-logo.png" alt="EDS Academy Logo">
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#programmes">Programmes</a></li>
+      <li><a href="register.html" class="nav-apply">Apply Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Admissions • Cohort 001</div>
+    <h1>Start Your Digital Skills Journey</h1>
+    <p>
+      Take the next step towards building practical digital skills.
+      Complete the application form below to express your interest
+      in joining EDS Academy.
+    </p>
+  </div>
+</section>
+
+<main class="page-content">
+  <div class="container layout">
+
+    <section class="form-card">
+      <div class="form-heading">
+        <h2>Student Application Form</h2>
+        <p>Please provide accurate information in all required fields.</p>
+      </div>
+
+      <form id="applicationForm">
+
+        <h3 class="section-title">1. Personal Information</h3>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="firstName">First Name <span class="required">*</span></label>
+            <input id="firstName" name="firstName" required>
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last Name <span class="required">*</span></label>
+            <input id="lastName" name="lastName" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp Number</label>
+            <input type="tel" id="whatsapp" name="whatsapp">
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender <span class="required">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="state">State <span class="required">*</span></label>
+            <select id="state" name="state" required>
+              <option value="">Select state</option>
+              <option>Abia</option>
+              <option>Adamawa</option>
+              <option>Akwa Ibom</option>
+              <option>Anambra</option>
+              <option>Bauchi</option>
+              <option>Bayelsa</option>
+              <option>Benue</option>
+              <option>Borno</option>
+              <option>Cross River</option>
+              <option>Delta</option>
+              <option>Ebonyi</option>
+              <option>Edo</option>
+              <option>Ekiti</option>
+              <option>Enugu</option>
+              <option>FCT</option>
+              <option>Gombe</option>
+              <option>Imo</option>
+              <option>Jigawa</option>
+              <option>Kaduna</option>
+              <option>Kano</option>
+              <option>Katsina</option>
+              <option>Kebbi</option>
+              <option>Kogi</option>
+              <option>Kwara</option>
+              <option>Lagos</option>
+              <option>Nasarawa</option>
+              <option>Niger</option>
+              <option>Ogun</option>
+              <option>Ondo</option>
+              <option>Osun</option>
+              <option>Oyo</option>
+              <option>Plateau</option>
+              <option>Rivers</option>
+              <option>Sokoto</option>
+              <option>Taraba</option>
+              <option>Yobe</option>
+              <option>Zamfara</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="city">City / Town <span class="required">*</span></label>
+            <input id="city" name="city" required>
+          </div>
+        </div>
+
+        <h3 class="section-title">2. Learning Interests</h3>
+        <p style="font-size:13px;color:#718096;margin-bottom:14px">
+          Select the skill or skills you are interested in learning.
+        </p>
+
+        <div class="skill-list">
+          <label class="skill-option">
+            <input type="checkbox" name="skills" value="Graphic Design">
+            Graphic Design
+          </label>
+
+          <label class="skill-option">
+            <input type="checkbox" name="skills" value="Website Development">
+            Website Development
+          </label>
+
+          <label class="skill-option">
+            <input type="checkbox" name="skills" value="Digital Marketing">
+            Digital Marketing
+          </label>
+
+          <label class="skill-option">
+            <input type="checkbox" name="skills" value="Video Editing">
+            Video Editing
+          </label>
+
+          <label class="skill-option">
+            <input type="checkbox" name="skills" value="AI Tools and Productivity">
+            AI Tools & Productivity
+          </label>
+
+          <label class="skill-option">
+            <input type="checkbox" name="skills" value="Digital Entrepreneurship">
+            Digital Entrepreneurship
+          </label>
+        </div>
+
+        <div class="field" style="margin-top:20px">
+          <label for="experience">What is your current experience level? <span class="required">*</span></label>
+          <select id="experience" name="experience" required>
+            <option value="">Select experience level</option>
+            <option>Complete Beginner</option>
+            <option>Basic Knowledge</option>
+            <option>Intermediate</option>
+            <option>Experienced</option>
+          </select>
+        </div>
+
+        <h3 class="section-title">3. Learning Requirements</h3>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="device">What device do you have? <span class="required">*</span></label>
+            <select id="device" name="device" required>
+              <option value="">Select device</option>
+              <option>Android Phone</option>
+              <option>iPhone</option>
+              <option>Laptop</option>
+              <option>Desktop Computer</option>
+              <option>Phone and Laptop</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="internet">Do you have internet access? <span class="required">*</span></label>
+            <select id="internet" name="internet" required>
+              <option value="">Select answer</option>
+              <option>Yes, regularly</option>
+              <option>Sometimes</option>
+              <option>Limited access</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="availability">Can you commit to the six-week training? <span class="required">*</span></label>
+            <select id="availability" name="availability" required>
+              <option value="">Select answer</option>
+              <option>Yes, I can commit</option>
+              <option>I may need a flexible schedule</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 class="section-title">4. Your Goals</h3>
+
+        <div class="field">
+          <label for="motivation">Why do you want to join EDS Academy? <span class="required">*</span></label>
+          <textarea id="motivation" name="motivation" placeholder="Tell us briefly about your goals..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="referral">How did you hear about EDS Academy?</label>
+          <select id="referral" name="referral">
+            <option value="">Select an option</option>
+            <option>WhatsApp</option>
+            <option>Facebook</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>Friend or Family</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" required>
+          <span>I confirm that the information I have provided is accurate and agree to be contacted by EDS Academy about my application.</span>
+        </label>
+
+        <button type="submit" class="submit-btn">Submit Application</button>
+
+        <div class="notice" id="notice" role="status">
+          The application form is ready, but online submission has not been connected yet. Your information has NOT been submitted. Please wait for the next setup stage.
+        </div>
+
+      </form>
+    </section>
+
+    <aside>
+      <div class="side-card">
+        <h3>About the Programme</h3>
+
+        <div class="programme-item">
+          <div class="programme-icon">01</div>
+          <div>
+            <strong>Practical Training</strong>
+            <span>Learn useful digital skills through practical lessons.</span>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <div class="programme-icon">02</div>
+          <div>
+            <strong>Online Learning</strong>
+            <span>Learn from wherever you are.</span>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <div class="programme-icon">03</div>
+          <div>
+            <strong>Six-Week Programme</strong>
+            <span>Build your foundation through guided learning.</span>
+          </div>
+        </div>
+
+        <div class="programme-item">
+          <div class="programme-icon">04</div>
+          <div>
+            <strong>Guided Instruction</strong>
+            <span>Learn with support from your instructor.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>Programme Overview</h3>
+        <div class="info-line"><strong>Programme:</strong> Cohort 001</div>
+        <div class="info-line"><strong>Duration:</strong> Six weeks</div>
+        <div class="info-line"><strong>Learning Mode:</strong> Online</div>
+        <div class="info-line"><strong>Training Fee:</strong> ₦30,000</div>
+        <div class="info-line"><strong>Class Size:</strong> Limited spaces</div>
+      </div>
+
+      <div class="side-card">
+        <h3>Before You Apply</h3>
+        <p style="font-size:13px;color:#718096">
+          Please make sure your contact details are correct. Choose the skills you genuinely want to learn and provide honest answers.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 EDS Academy. A training initiative of Emmanuel Digital Solutions.
+  </div>
+</footer>
+
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  const applicationForm = document.getElementById("applicationForm");
+  const notice = document.getElementById("notice");
+
+  menuBtn.addEventListener("click", function () {
+    navLinks.classList.toggle("active");
+    const isOpen = navLinks.classList.contains("active");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+      navLinks.classList.remove("active");
+      menuBtn.textContent = "☰";
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  applicationForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const selectedSkills = Array.from(
+      document.querySelectorAll('input[name="skills"]:checked')
+    ).map(function(skill) {
+      return skill.value;
+    });
+
+    if (selectedSkills.length === 0) {
+      alert("Please select at least one skill you want to learn.");
+      return;
+    }
+
+    if (!document.getElementById("consent").checked) {
+      alert("Please confirm that your information is accurate.");
+      return;
+    }
+
+    const submitButton = applicationForm.querySelector(".submit-btn");
+    const originalText = submitButton.textContent;
+
+    const formData = new FormData(applicationForm);
+
+    const data = {
+      firstName: formData.get("firstName"),
+      lastName: formData.get("lastName"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      whatsapp: formData.get("whatsapp"),
+      gender: formData.get("gender"),
+      state: formData.get("state"),
+      city: formData.get("city"),
+      skills: selectedSkills,
+      experience: formData.get("experience"),
+      device: formData.get("device"),
+      internet: formData.get("internet"),
+      availability: formData.get("availability"),
+      motivation: formData.get("motivation"),
+      referral: formData.get("referral")
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    notice.style.display = "block";
+    notice.textContent = "Please wait. We are submitting your application...";
+    notice.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    try {
+      const response = await fetch("/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Submission failed.");
+      }
+
+      notice.textContent =
+        "Application submitted successfully! Your application reference is: " +
+        result.applicationReference +
+        ". Please keep this reference safe.";
+
+      notice.style.display = "block";
+      applicationForm.reset();
+
+    } catch (error) {
+      notice.textContent =
+        error.message ||
+        "Unable to submit your application. Please check your internet connection and try again.";
+
+      notice.style.display = "block";
+
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
+  });
+</script>
+
+
+</body>
+</html>
