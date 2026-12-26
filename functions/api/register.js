@@ -1,84 +1,150 @@
 
-function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json"
-    }
-  });
-}
+import { randomBytes } from "node:crypto";
 
-export async function onRequestPost({ request, env }) {
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      success: false,
+      message: "Method not allowed."
+    });
+  }
+
   try {
-    const data = await request.json();
+    const supabaseUrl = process.env.SUPABASE_URL;
+    const supabaseKey =
+      process.env.SUPABASE_SECRET_KEY ||
+      process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-    const firstName = String(data.firstName || "").trim();
-    const lastName = String(data.lastName || "").trim();
-    const email = String(data.email || "").trim().toLowerCase();
-    const phone = String(data.phone || "").trim();
-    const whatsapp = String(data.whatsapp || "").trim();
-    const gender = String(data.gender || "").trim();
-    const state = String(data.state || "").trim();
-    const city = String(data.city || "").trim();
-    const skills = Array.isArray(data.skills)
-      ? data.skills.join(", ")
-      : String(data.skills || "").trim();
-
-    const experience = String(data.experience || "").trim();
-    const device = String(data.device || "").trim();
-    const internet = String(data.internet || "").trim();
-    const availability = String(data.availability || "").trim();
-    const motivation = String(data.motivation || "").trim();
-    const referral = String(data.referral || "").trim();
-
-    if (
-      !firstName || !lastName || !email || !phone ||
-      !gender || !state || !city || !skills ||
-      !experience || !device || !internet ||
-      !availability || !motivation
-    ) {
-      return jsonResponse({
+    if (!supabaseUrl || !supabaseKey) {
+      console.error("Supabase environment variables are missing.");
+      return res.status(500).json({
         success: false,
-        message: "Please complete all required fields."
-      }, 400);
+        message: "Server configuration error. Please try again later."
+      });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return jsonResponse({
+    const {
+      firstName,
+      lastName,
+      email,
+      phone,
+      whatsapp,
+      gender,
+      state,
+      city,
+      skills,
+      experience,
+      device,
+      internet,
+      availability,
+      motivation,
+      referral
+    } = req.body || {};
+
+    const requiredFields = {
+      firstName,
+      lastName,
+      email,
+      phone,
+      gender,
+      state,
+      city,
+      experience,
+      device,
+      internet,
+      availability,
+      motivation
+    };
+
+    for (const [field, value] of Object.entries(requiredFields)) {
+      if (typeof value !== "string" || !value.trim()) {
+        return res.status(400).json({
+          success: false,
+          message: `Please provide your ${field}.`
+        });
+      }
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({
         success: false,
         message: "Please enter a valid email address."
-      }, 400);
+      });
     }
 
-    const reference = "EDS-" +
-      Date.now().toString(36).toUpperCase() +
-      "-" +
-      crypto.randomUUID().slice(0, 6).toUpperCase();
+    const selectedSkills = Array.isArray(skills)
+      ? skills.join(", ")
+      : String(skills || "").trim();
 
-    await env.DB.prepare(`
-      INSERT INTO applications (
-        application_reference, first_name, last_name,
-        email, phone, whatsapp, gender, state, city,
-        skills, experience, device, internet,
-        availability, motivation, referral
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).bind(
-      reference, firstName, lastName, email, phone,
-      whatsapp, gender, state, city, skills,
-      experience, device, internet, availability,
-      motivation, referral
-    ).run();
+    if (!selectedSkills) {
+      return res.status(400).json({
+        success: false,
+        message: "Please select at least one skill."
+      });
+    }
 
-    return jsonResponse({
+    const applicationReference =
+      "EDS-" + randomBytes(4).toString("hex").toUpperCase();
+
+    const application = {
+      application_reference: applicationReference,
+      first_name: firstName.trim(),
+      last_name: lastName.trim(),
+      email: cleanEmail,
+      phone: phone.trim(),
+      whatsapp: String(whatsapp || "").trim() || null,
+      gender: gender.trim(),
+      state: state.trim(),
+      city: city.trim(),
+      skills: selectedSkills,
+      experience: experience.trim(),
+      device: device.trim(),
+      internet: internet.trim(),
+      availability: availability.trim(),
+      motivation: motivation.trim(),
+      referral: String(referral || "").trim() || null,
+      application_status: "pending",
+      payment_status: "unpaid"
+    };
+
+    const response = await fetch(
+      `${supabaseUrl.replace(/\/$/, "")}/rest/v1/applications`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": supabaseKey,
+          "Authorization": `Bearer ${supabaseKey}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(application)
+      }
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Supabase insert failed:", errorText);
+
+      return res.status(500).json({
+        success: false,
+        message: "Registration could not be saved. Please try again."
+      });
+    }
+
+    return res.status(201).json({
       success: true,
-      message: "Your application has been received successfully.",
-      applicationReference: reference
-    }, 201);
+      message: "Your application has been submitted successfully!",
+      applicationReference
+    });
 
   } catch (error) {
-    return jsonResponse({
+    console.error("Registration error:", error);
+
+    return res.status(500).json({
       success: false,
-      message: "Unable to submit your application right now. Please try again."
-    }, 500);
+      message: "Something went wrong. Please try again later."
+    });
   }
 }
